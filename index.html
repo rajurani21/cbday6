@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100c29">
+<title>Starlight Dream Carnival | Chinni</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold:#ffe1a1;
+  --pink:#f6b9db;
+  --lavender:#c9b8ff;
+  --white:#fff8f1;
+  --muted:#d2c9e8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 50% 110%,#573e7d 0%,transparent 55%),
+    radial-gradient(ellipse at 10% 10%,#372b68 0%,transparent 40%),
+    linear-gradient(145deg,#100c29,#20163d 55%,#100c29);
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.4;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 80% 30%,#fff 50%,transparent 100%),
+    radial-gradient(1px 1px at 50% 70%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 30% 90%,#fff 50%,transparent 100%),
+    radial-gradient(1px 1px at 90% 85%,#fff 50%,transparent 100%);
+  background-size:230px 230px;
+  animation:skyMove 25s linear infinite;
+}
+
+@keyframes skyMove{
+  to{transform:translateY(-100px)}
+}
+
+.app{
+  height:100dvh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  z-index:1;
+}
+
+header{
+  height:58px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+}
+
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  letter-spacing:3px;
+  color:var(--gold);
+}
+
+.step{
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+.progress{
+  height:3px;
+  margin:0 5%;
+  border-radius:10px;
+  background:#ffffff20;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.progress-fill{
+  height:100%;
+  width:12.5%;
+  background:linear-gradient(90deg,var(--pink),var(--gold),var(--lavender));
+  transition:width .5s ease;
+}
+
+.stage{
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 20px;
+}
+
+.screen{
+  display:none;
+  width:min(850px,100%);
+  max-height:100%;
+  overflow-y:auto;
+  scrollbar-width:none;
+  text-align:center;
+  animation:appear .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(22px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:13px;
+}
+
+h1,h2,h3{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;
+}
+
+h1{
+  font-size:clamp(43px,8vw,78px);
+  line-height:.98;
+}
+
+h2{
+  font-size:clamp(34px,6vw,55px);
+  line-height:1.1;
+  margin-bottom:12px;
+}
+
+h3{
+  font-size:27px;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.gold{
+  color:var(--gold);
+  text-shadow:0 0 25px #ffe1a155;
+}
+
+.subtitle{
+  max-width:590px;
+  margin:15px auto 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.hero-art{
+  width:145px;
+  height:145px;
+  margin:0 auto 22px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  background:radial-gradient(circle at 35% 25%,#fff9d9,#e8b5e8 35%,#7963b9 72%,#29204c);
+  box-shadow:0 0 35px #f2c3e955,0 0 90px #9b83e655,inset -12px -15px 25px #1a123b66;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-13px) rotate(4deg)}
+}
+
+.wish{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(25px,5vw,38px);
+  color:var(--pink);
+  margin-top:16px;
+}
+
+.scene{
+  height:150px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+  margin:10px auto;
+  perspective:700px;
+}
+
+.lantern{
+  width:62px;
+  height:85px;
+  border-radius:45% 45% 35% 35%;
+  position:relative;
+  background:linear-gradient(135deg,#fff0bd,#e8a6d7 55%,#8f6ac2);
+  box-shadow:0 0 25px #f7c9e977,0 0 60px #d9a7ff44;
+  animation:lanternFloat 3s ease-in-out infinite;
+}
+
+.lantern:nth-child(2){animation-delay:.5s;transform:scale(1.2)}
+.lantern:nth-child(3){animation-delay:1s}
+
+.lantern:before{
+  content:"";
+  position:absolute;
+  top:-12px;
+  left:22px;
+  width:18px;
+  height:12px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+}
+
+.lantern:after{
+  content:"✦";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#fff9e5;
+  font-size:25px;
+}
+
+@keyframes lanternFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -15px}
+}
+
+.quote-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:23px auto 0;
+  text-align:left;
+}
+
+.quote{
+  min-height:150px;
+  border:1px solid #d8c2ff35;
+  background:linear-gradient(145deg,#ffffff14,#ffffff05);
+  border-radius:18px;
+  padding:19px 16px;
+  box-shadow:0 15px 35px #00000025;
+  transition:.35s;
+}
+
+.quote:hover{
+  transform:translateY(-7px) rotateX(4deg);
+  border-color:var(--gold);
+}
+
+.quote span{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;
+  color:var(--gold);
+  line-height:1;
+}
+
+.quote p{
+  font-size:11px;
+  line-height:1.85;
+  color:var(--white);
+  margin-top:8px;
+}
+
+.quiz-box{
+  max-width:600px;
+  margin:18px auto 0;
+  padding:23px;
+  border-radius:22px;
+  border:1px solid #d8c2ff55;
+  background:linear-gradient(145deg,#ffffff15,#ffffff06);
+  box-shadow:0 15px 45px #00000035;
+}
+
+.quiz-count{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.question{
+  font-size:15px;
+  line-height:1.8;
+  margin-bottom:17px;
+}
+
+.answers{
+  display:grid;
+  gap:10px;
+}
+
+.answer{
+  width:100%;
+  padding:12px 15px;
+  border:1px solid #ffffff35;
+  border-radius:12px;
+  background:#ffffff0b;
+  color:var(--white);
+  font-family:inherit;
+  font-size:12px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.answer:hover:not(:disabled){
+  border-color:var(--gold);
+  background:#ffe1a11c;
+  transform:translateY(-2px);
+}
+
+.answer.correct{
+  border-color:#9de5b2;
+  background:#5fc98422;
+}
+
+.answer.wrong{
+  border-color:#ff9eaa;
+  background:#ff6d7c20;
+}
+
+.answer:disabled{cursor:default}
+
+.feedback{
+  min-height:28px;
+  margin-top:14px;
+  font-size:11px;
+  line-height:1.7;
+  color:var(--gold);
+}
+
+.letter-card{
+  max-width:620px;
+  margin:20px auto 0;
+  padding:25px;
+  border:1px solid #e5c4ff55;
+  border-radius:20px;
+  background:linear-gradient(145deg,#ffffff14,#ffffff05);
+  box-shadow:0 15px 45px #00000030;
+}
+
+.letter-icon{
+  font-size:48px;
+  margin-bottom:10px;
+  animation:float 3s ease-in-out infinite;
+}
+
+.letter-text{
+  display:none;
+  text-align:left;
+  font-size:12px;
+  line-height:2;
+  color:var(--white);
+  margin-top:15px;
+}
+
+.letter-text.show{
+  display:block;
+  animation:appear .7s ease;
+}
+
+.signature{
+  margin-top:20px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+  color:var(--gold);
+}
+
+.btn{
+  min-width:125px;
+  padding:12px 22px;
+  border:1px solid #ffe1a188;
+  border-radius:50px;
+  background:linear-gradient(135deg,#ffe1a1,#e6b4e8);
+  color:#241633;
+  font-family:'Poppins',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #ffe1a155;
+}
+
+.btn.secondary{
+  background:#ffffff0b;
+  color:var(--white);
+  border-color:#ffffff40;
+}
+
+.btn:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.carousel-area{
+  height:190px;
+  width:220px;
+  margin:20px auto;
+  position:relative;
+  perspective:800px;
+}
+
+.carousel-platform{
+  position:absolute;
+  bottom:0;
+  width:220px;
+  height:48px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#8b65bd,#f1c6e5,#8b65bd);
+  box-shadow:0 0 25px #e8b5e866;
+  transform:rotateX(65deg);
+}
+
+.carousel-pole{
+  position:absolute;
+  bottom:20px;
+  left:104px;
+  width:12px;
+  height:145px;
+  background:linear-gradient(90deg,#f9dca0,#fff5d9,#b68bd4);
+}
+
+.carousel-roof{
+  position:absolute;
+  top:3px;
+  left:40px;
+  width:140px;
+  height:65px;
+  background:linear-gradient(135deg,#f9dca0,#b68bd4);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  filter:drop-shadow(0 0 12px #f5d58a);
+}
+
+.carousel-roof:after{
+  content:"✦";
+  position:absolute;
+  top:28px;
+  left:65px;
+  color:#fff;
+  font-size:22px;
+}
+
+.carousel-horse{
+  position:absolute;
+  font-size:42px;
+  animation:horseRide 4s ease-in-out infinite;
+}
+
+.carousel-horse.one{left:25px;top:65px}
+.carousel-horse.two{right:25px;top:65px;animation-delay:1s}
+
+@keyframes horseRide{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-13px) rotate(4deg)}
+}
+
+.gift-message{
+  min-height:55px;
+  margin-top:10px;
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;
+}
+
+.countdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  max-width:570px;
+  margin:25px auto;
+}
+
+.time-card{
+  padding:18px 6px;
+  border:1px solid #e5c4ff55;
+  border-radius:16px;
+  background:linear-gradient(145deg,#ffffff15,#ffffff05);
+}
+
+.time-number{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,6vw,48px);
+  color:var(--gold);
+}
+
+.time-unit{
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.final-star{
+  font-size:65px;
+  color:var(--gold);
+  text-shadow:0 0 35px #ffe1a1aa;
+  animation:twinkle 1.5s ease-in-out infinite;
+  margin-bottom:12px;
+}
+
+@keyframes twinkle{
+  0%,100%{transform:scale(1) rotate(0)}
+  50%{transform:scale(1.2) rotate(15deg)}
+}
+
+footer{
+  height:73px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:8px 15px 14px;
+}
+
+.spark{
+  position:fixed;
+  z-index:5;
+  pointer-events:none;
+  animation:sparkUp 2.5s ease-out forwards;
+}
+
+@keyframes sparkUp{
+  0%{opacity:0;transform:translateY(20px) scale(.4)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateY(-120px) scale(1.4) rotate(180deg)}
+}
+
+.confetti{
+  position:fixed;
+  z-index:10;
+  top:-20px;
+  pointer-events:none;
+  animation:fall 3.5s linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+@media(max-width:650px){
+  header{height:50px}
+  .logo{font-size:21px}
+  .stage{padding:10px 14px}
+  .quote-grid{grid-template-columns:1fr;gap:8px;margin-top:13px}
+  .quote{min-height:auto;padding:12px 14px}
+  .quote p{font-size:10px;margin-top:3px}
+  .quote span{font-size:24px}
+  .quiz-box{padding:16px;margin-top:10px}
+  .letter-card{padding:18px}
+  .countdown{gap:6px}
+  .time-card{padding:13px 3px}
+  .time-unit{font-size:7px;letter-spacing:1px}
+  footer{height:67px;gap:9px}
+  .btn{min-width:108px;padding:11px 14px;font-size:10px}
+  .subtitle{font-size:11px}
+}
+
+@media(max-height:700px){
+  header{height:44px}
+  .stage{padding:7px 12px}
+  .hero-art{width:95px;height:95px;font-size:43px;margin-bottom:10px}
+  .scene{height:105px}
+  .lantern{transform:scale(.8)}
+  .quote-grid{margin-top:10px}
+  .quote{min-height:110px;padding:11px}
+  .quiz-box{padding:13px;margin-top:8px}
+  .letter-card{padding:15px;margin-top:10px}
+  .carousel-area{height:145px;margin:10px auto}
+  .countdown{margin:15px auto}
+  footer{height:60px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">CHINNI ♡</div>
+  <div class="step" id="step">01 / 07</div>
+</header>
+
+<div class="progress">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<main class="stage">
+
+<!-- 1 WELCOME -->
+<section class="screen active">
+  <div class="hero-art">🎡</div>
+  <div class="eyebrow">Welcome to your little dream world</div>
+  <h1>Advance Happy<br><span class="gold">Birthday, Chinni!</span></h1>
+  <div class="wish">A little magic is waiting for you ♡</div>
+  <p class="subtitle">
+    Tonight, the stars are shining a little brighter because
+    someone special deserves a beautiful celebration.
+    This little carnival was created just for you!
+  </p>
+  <div class="scene">
+    <div class="lantern"></div>
+    <div class="lantern"></div>
+    <div class="lantern"></div>
+  </div>
+</section>
+
+<!-- 2 FRIENDSHIP QUOTES -->
+<section class="screen">
+  <div class="eyebrow">Three thoughts from my heart</div>
+  <h2>A Friendship That <span class="gold">Feels Like Home</span></h2>
+  <p class="subtitle">A few new words for a bond I always want to protect.</p>
+
+  <div class="quote-grid">
+    <div class="quote">
+      <span>“</span>
+      <p>Some people make even the quietest days feel brighter. I hope we never stop being that little sunshine in each other's lives.</p>
+    </div>
+    <div class="quote">
+      <span>“</span>
+      <p>We may not have the answers to every problem, but a little honesty and understanding can make any conversation easier.</p>
+    </div>
+    <div class="quote">
+      <span>“</span>
+      <p>As we follow our own dreams, I hope we always find a reason to pause, check on each other and celebrate every small win.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 FRIENDSHIP QUIZ -->
+<section class="screen">
+  <div class="eyebrow">A little quiz for us</div>
+  <h2>Let's See What <span class="gold">Matters Most</span></h2>
+  <p class="subtitle">Three fresh questions about the friendship I want us to have.</p>
+
+  <div class="quiz-box">
+    <div class="quiz-count" id="quizCount">QUESTION 1 OF 3</div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="btn" id="quizNext" style="display:none;margin-top:10px" onclick="nextQuestion()">Next Question →</button>
+    <button class="btn" id="quizAgain" style="display:none;margin-top:10px" onclick="startQuiz()">Try Again ↻</button>
+  </div>
+</section>
+
+<!-- 4 LETTER -->
+<section class="screen">
+  <div class="eyebrow">A message beneath the stars</div>
+  <h2>Just Between <span class="gold">You and Me</span></h2>
+
+  <div class="letter-card">
+    <div class="letter-icon">🌙</div>
+    <h3>Dear Chinni,</h3>
+    <p class="subtitle">A small letter with a few things I want you to know.</p>
+    <button class="btn" id="letterBtn" onclick="revealLetter()">Read My Message ♡</button>
+
+    <div class="letter-text" id="letterText">
+      <p>
+        I hope you never feel that you have to pretend to be okay
+        around me. You can speak openly, share your thoughts and
+        tell me when something is bothering you.
+      </p>
+      <p>
+        When you have an important decision to make, I hope you
+        give your own feelings and dreams a chance too. Listen to
+        advice, but don't forget your own voice.
+      </p>
+      <p>
+        I want to see you happy, confident and healthy.
+        Please eat on time, take enough rest and look after yourself.
+      </p>
+      <p>
+        And whenever life gets busy, I hope we still make time
+        for a simple conversation, a silly laugh or a little update
+        about our day.
+      </p>
+      <p>
+        You deserve good things, Chinni. Never doubt that.
+      </p>
+      <div class="signature">Your Best Friend, Nani ♡</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 CAROUSEL GIFT -->
+<section class="screen">
+  <div class="eyebrow">The carnival's special ride</div>
+  <h2>Your Little <span class="gold">Dream Gift</span></h2>
+  <p class="subtitle">A magical carousel is waiting. Let's see what it has for you!</p>
+
+  <div class="carousel-area">
+    <div class="carousel-roof"></div>
+    <div class="carousel-pole"></div>
+    <div class="carousel-horse one">🦄</div>
+    <div class="carousel-horse two">🐴</div>
+    <div class="carousel-platform"></div>
+  </div>
+
+  <button class="btn" id="giftBtn" onclick="revealGift()">Start the Magic ✨</button>
+  <div class="gift-message" id="giftMessage"></div>
+  <p class="subtitle" id="giftSub"></p>
+</section>
+
+<!-- 6 COUNTDOWN -->
+<section class="screen">
+  <div class="eyebrow">The stars are counting too</div>
+  <h2>Almost Time for <span class="gold">Your Birthday</span></h2>
+  <div class="hero-art" style="width:105px;height:105px;font-size:45px;margin-top:18px">🎀</div>
+
+  <div class="countdown">
+    <div class="time-card">
+      <span class="time-number" id="days">00</span>
+      <span class="time-unit">Days</span>
+    </div>
+    <div class="time-card">
+      <span class="time-number" id="hours">00</span>
+      <span class="time-unit">Hours</span>
+    </div>
+    <div class="time-card">
+      <span class="time-number" id="minutes">00</span>
+      <span class="time-unit">Minutes</span>
+    </div>
+    <div class="time-card">
+      <span class="time-number" id="seconds">00</span>
+      <span class="time-unit">Seconds</span>
+    </div>
+  </div>
+
+  <p class="subtitle">
+    26 December 2026<br>
+    A new year of dreams, smiles and wonderful possibilities awaits you.
+  </p>
+</section>
+
+<!-- 7 FINALE -->
+<section class="screen">
+  <div class="final-star">✧</div>
+  <div class="eyebrow">One last wish from this little carnival</div>
+  <h1>Advance Happy<br><span class="gold">Birthday, Chinni!</span></h1>
+  <p class="subtitle">
+    May you find courage when things feel uncertain,
+    peace when life gets busy and happiness in the little
+    moments you might otherwise overlook.
+    Keep dreaming, keep growing and keep smiling.
+  </p>
+  <div class="wish">Your next chapter deserves to be beautiful ♡</div>
+  <div class="signature">Your Best Friend, Nani ♡</div>
+  <button class="btn" style="margin-top:20px" onclick="celebrate()">Light Up the Sky ✨</button>
+</section>
+
+</main>
+
+<footer>
+  <button class="btn secondary" id="backBtn" onclick="goBack()">← Back</button>
+  <button class="btn" id="nextBtn" onclick="goNext()">Next →</button>
+</footer>
+
+</div>
+
+<script>
+/* NAVIGATION */
+
+const screens = [...document.querySelectorAll(".screen")];
+const progress = document.getElementById("progress");
+const step = document.getElementById("step");
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let current = 0;
+
+function showScreen(index){
+  if(index < 0 || index >= screens.length) return;
+
+  current = index;
+
+  screens.forEach((screen,i)=>{
+    screen.classList.toggle("active",i === index);
+  });
+
+  progress.style.width = ((index + 1) / screens.length * 100) + "%";
+  step.textContent =
+    String(index + 1).padStart(2,"0") + " / " +
+    String(screens.length).padStart(2,"0");
+
+  backBtn.disabled = index === 0;
+  nextBtn.style.display = index === screens.length - 1 ? "none" : "inline-block";
+
+  if(index === 2) startQuiz();
+  if(index === 5) updateCountdown();
+  if(index === 6) celebrate();
+}
+
+function goNext(){
+  if(current < screens.length - 1) showScreen(current + 1);
+}
+
+function goBack(){
+  if(current > 0) showScreen(current - 1);
+}
+
+/* FRIENDSHIP QUIZ - NEW QUESTIONS */
+
+const questions = [
+  {
+    text:"If something is bothering you, what would I hope you do?",
+    options:[
+      "Keep every thought hidden",
+      "Talk honestly with me",
+      "Pretend nothing happened"
+    ],
+    answer:1,
+    message:"Yes! You can always speak honestly with me. I want to understand you. 💗"
+  },
+  {
+    text:"When you make a decision about your future, what do I hope you remember?",
+    options:[
+      "Your dreams and feelings deserve a voice",
+      "Only other people's opinions matter",
+      "You should never try anything new"
+    ],
+    answer:0,
+    message:"Exactly! Your dreams matter. Trust yourself and choose what feels right for you. ✨"
+  },
+  {
+    text:"What kind of friendship do I hope we continue building?",
+    options:[
+      "One where we never ask how the other is",
+      "One where we compete over everything",
+      "One with trust, patience and honest conversations"
+    ],
+    answer:2,
+    message:"That's the one! Let's keep choosing understanding and trust. ♡"
+  }
+];
+
+let qIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const feedbackEl = document.getElementById("feedback");
+const quizCount = document.getElementById("quizCount");
+const quizNext = document.getElementById("quizNext");
+const quizAgain = document.getElementById("quizAgain");
+
+function startQuiz(){
+  qIndex = 0;
+  score = 0;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered = false;
+
+  const q = questions[qIndex];
+  quizCount.textContent = `QUESTION ${qIndex + 1} OF ${questions.length}`;
+  questionEl.textContent = q.text;
+  answersEl.innerHTML = "";
+  feedbackEl.textContent = "";
+  quizNext.style.display = "none";
+  quizAgain.style.display = "none";
+
+  q.options.forEach((option,index)=>{
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.type = "button";
+    button.textContent = option;
+    button.addEventListener("click",()=>chooseAnswer(index));
+    answersEl.appendChild(button);
+  });
+}
+
+function chooseAnswer(selected){
+  if(answered) return;
+  answered = true;
+
+  const q = questions[qIndex];
+  const buttons = [...answersEl.querySelectorAll("button")];
+
+  buttons.forEach((button,index)=>{
+    button.disabled = true;
+    if(index === q.answer) button.classList.add("correct");
+    if(index === selected && selected !== q.answer) button.classList.add("wrong");
+  });
+
+  if(selected === q.answer){
+    score++;
+    feedbackEl.textContent = q.message;
+  }else{
+    feedbackEl.textContent = "That's okay! These questions are little reminders of what matters to me. ♡";
+  }
+
+  if(qIndex < questions.length - 1){
+    quizNext.style.display = "inline-block";
+  }else{
+    feedbackEl.textContent += ` Your score: ${score} / ${questions.length} ♡`;
+    quizAgain.style.display = "inline-block";
+  }
+}
+
+function nextQuestion(){
+  if(!answered || qIndex >= questions.length - 1) return;
+  qIndex++;
+  renderQuestion();
+}
+
+/* LETTER */
+
+function revealLetter(){
+  document.getElementById("letterText").classList.add("show");
+  const button = document.getElementById("letterBtn");
+  button.textContent = "Message Opened ♡";
+  button.disabled = true;
+  sparkleBurst();
+}
+
+/* CAROUSEL GIFT */
+
+function revealGift(){
+  const button = document.getElementById("giftBtn");
+  button.disabled = true;
+  button.textContent = "Magic Revealed ♡";
+
+  document.getElementById("giftMessage").textContent =
+    "Your sweetest gift is a lasting friendship!";
+
+  document.getElementById("giftSub").textContent =
+    "May we keep supporting each other's dreams, celebrating small victories and finding reasons to smile.";
+
+  sparkleBurst();
+  celebrate();
+}
+
+/* COUNTDOWN - INDIA TIME */
+
+const birthday = new Date("2026-12-26T00:00:00+05:30").getTime();
+
+function updateCountdown(){
+  let diff = birthday - Date.now();
+
+  if(diff <= 0){
+    ["days","hours","minutes","seconds"].forEach(id=>{
+      document.getElementById(id).textContent = "00";
+    });
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  diff %= 86400000;
+
+  const hours = Math.floor(diff / 3600000);
+  diff %= 3600000;
+
+  const minutes = Math.floor(diff / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("days").textContent = String(days).padStart(2,"0");
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* CELEBRATION */
+
+let celebrationBusy = false;
+
+function celebrate(){
+  if(celebrationBusy) return;
+  celebrationBusy = true;
+
+  const symbols = ["✨","💗","⭐","🎀","♡","🌙"];
+
+  for(let i=0;i<45;i++){
+    setTimeout(()=>{
+      const item = document.createElement("span");
+      item.className = "confetti";
+      item.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      item.style.left = Math.random()*100 + "vw";
+      item.style.fontSize = (12 + Math.random()*18) + "px";
+      item.style.animationDuration = (2.5 + Math.random()*2) + "s";
+      document.body.appendChild(item);
+      setTimeout(()=>item.remove(),5000);
+    },i*35);
+  }
+
+  setTimeout(()=>celebrationBusy = false,3000);
+}
+
+function sparkleBurst(){
+  const symbols = ["✦","♡","✨","⭐"];
+
+  for(let i=0;i<20;i++){
+    const item = document.createElement("span");
+    item.className = "spark";
+    item.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    item.style.left = Math.random()*100 + "vw";
+    item.style.top = (30 + Math.random()*50) + "vh";
+    item.style.fontSize = (14 + Math.random()*16) + "px";
+    item.style.color = "#ffe1a1";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),2700);
+  }
+}
+
+/* AMBIENT STARS */
+
+setInterval(()=>{
+  if(document.hidden) return;
+
+  const item = document.createElement("span");
+  item.className = "spark";
+  item.textContent = Math.random() > .5 ? "✦" : "♡";
+  item.style.left = Math.random()*100 + "vw";
+  item.style.top = (70 + Math.random()*25) + "vh";
+  item.style.fontSize = (10 + Math.random()*12) + "px";
+  item.style.color = Math.random() > .5 ? "#ffe1a1" : "#f6b9db";
+
+  document.body.appendChild(item);
+  setTimeout(()=>item.remove(),2600);
+},1000);
+
+/* INITIALIZE */
+
+showScreen(0);
+</script>
+</body>
+</html>
